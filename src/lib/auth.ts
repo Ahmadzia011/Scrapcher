@@ -1,5 +1,8 @@
 import { NextAuthOptions } from "next-auth";
 import CredentialsProvider from "next-auth/providers/credentials";
+import crypto from "crypto";
+
+
 import SupaBase from "./supabase";
 
 export const authOptions: NextAuthOptions = {
@@ -16,6 +19,12 @@ export const authOptions: NextAuthOptions = {
 
         if (!credentials?.email || !credentials?.password) return null;
 
+        const hashedPassword = crypto
+          .createHash("sha256")
+          .update(credentials?.password)
+          .digest("hex");
+          
+
         // 1. Find user in Database
         const { data: userData, error: selectError } = await supabase.from("users").select('*').eq('email', credentials?.email).limit(1)
         if (selectError) {
@@ -24,8 +33,9 @@ export const authOptions: NextAuthOptions = {
         }
         const user = userData?.[0]
         // 2. Check if user exists and password matches
-        // Security Note: Use bcrypt.compare(credentials.password, user.password) here later
-        if (user && user?.password === credentials.password) {
+  
+        
+        if (user && user?.password === hashedPassword) {
           return {
             id: user?.id,
             email: user?.email,

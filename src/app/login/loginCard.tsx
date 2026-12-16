@@ -4,7 +4,6 @@ import { signIn } from "next-auth/react";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import crypto from "crypto";
 import { EyeOff, Eye } from "lucide-react";
 
 export default function LoginCard() {
@@ -21,14 +20,10 @@ export default function LoginCard() {
     setError("");
     setIsLoading(true);
 
-    const hashedPassword = crypto
-      .createHash("sha256")
-      .update(password)
-      .digest("hex");
 
     const result = await signIn("credentials", {
       email,
-      password: hashedPassword,
+      password: password,
       redirect: false,
     });
 
