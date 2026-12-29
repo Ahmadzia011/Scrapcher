@@ -19,6 +19,10 @@ export function embeddingModel() {
 
     embeddingModelInstance = new HuggingFaceTransformersEmbeddings({
       model : "Xenova/all-MiniLM-L6-v2",
+      pretrainedOptions: {
+    device: "wasm" ,
+    dtype: "fp32", // optional: or "q8" for faster/smaller serverless execution
+  },
     })
 
    
