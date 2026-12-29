@@ -20,12 +20,6 @@ export function embeddingModel() {
 
     embeddingModelInstance = new HuggingFaceTransformersEmbeddings({
       model : "Xenova/all-MiniLM-L6-v2",
-       pretrainedOptions: {
-        device: "wasm",
-      } as Record<string, unknown>,
-    })
-
-   
-  }
+       )  }
   return embeddingModelInstance;  
 }
