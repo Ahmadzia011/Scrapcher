@@ -1,5 +1,7 @@
 import { ChatGroq } from "@langchain/groq";
 import { HuggingFaceTransformersEmbeddings } from "@langchain/community/embeddings/huggingface_transformers";
+import { env, type PretrainedModelOptions } from "@huggingface/transformers";
+
 
 
 
